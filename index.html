@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monarch Restaurant — Menu</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <style>
+    /* Luxury black & gold theme */
+    :root{--bg:#0b0b0b;--card:#0f0f0f;--muted:#cfc7b9;--gold:#d4af37;--glass:rgba(255,255,255,0.03);--shadow:0 8px 30px rgba(0,0,0,0.6);font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(180deg,#050505 0%, #0b0b0b 100%);color:var(--muted);-webkit-font-smoothing:antialiased}
+
+    header{padding:28px 18px;background:linear-gradient(90deg, rgba(212,175,55,0.06), rgba(0,0,0,0));backdrop-filter:blur(4px)}
+    .container{max-width:1100px;margin:0 auto}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:72px;height:72px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(212,175,55,0.12)}
+    .logo img{width:100%;height:100%;object-fit:cover;display:block}
+    h1{margin:0;color:#fff;font-size:20px;letter-spacing:0.6px}
+    .subtitle{color:var(--muted);font-size:13px}
+
+    .lang-switch{display:flex;gap:8px}
+    .lang{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .lang.active{background:linear-gradient(90deg, rgba(212,175,55,0.12), rgba(212,175,55,0.05));border-color:var(--gold);color:#fff;font-weight:700}
+
+    main{padding:26px 18px}
+    .intro{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .intro-left{max-width:760px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .category{margin-top:26px}
+    .category h2{color:var(--gold);margin:0 0 12px;font-size:18px;letter-spacing:1px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+
+    .card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column}
+    .card-media{height:180px;overflow:hidden}
+    .card-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .card-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .row{display:flex;justify-content:space-between;align-items:center}
+    .title{font-weight:700;color:#fff}
+    .desc{color:var(--muted);font-size:13px}
+    .price{font-weight:800;color:var(--gold)}
+
+    footer{padding:22px 18px;text-align:center;color:var(--muted)}
+
+    /* RTL helpers */
+    [dir="rtl"] h1{font-family: 'Noto Naskh Arabic', Tahoma, sans-serif}
+    [dir="rtl"] .top{flex-direction:row-reverse}
+    [dir="rtl"] .brand{flex-direction:row-reverse}
+    [dir="rtl"] .row{direction:rtl}
+    [dir="rtl"] .desc{text-align:right}
+
+    @media (max-width:600px){
+      .logo{width:56px;height:56px}
+      .card-media{height:140px}
+      .intro{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container top">
+      <div class="brand">
+        <div class="logo"><img id="logo-img" src="https://images.unsplash.com/photo-1541542684-1b45bf3f6c91?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b9b4e7a" alt="Monarch logo"></div>
+        <div>
+          <h1 id="site-title">Monarch Restaurant</h1>
+          <div class="subtitle" id="site-sub">Fine Dining &amp; Grill</div>
+        </div>
+      </div>
+
+      <div class="lang-switch" role="tablist" aria-label="Language switch">
+        <button class="lang active" id="btn-en" aria-selected="true">English</button>
+        <button class="lang" id="btn-ar" aria-selected="false">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div class="intro-left">
+        <h2 style="color:var(--gold);margin:0">Our Menu</h2>
+        <p class="lead" id="intro-text">Experience the royal taste — handcrafted dishes, premium ingredients, and exquisite plating. Use the language buttons to switch between English and Arabic.</p>
+      </div>
+      <div style="text-align:right;color:var(--muted)">
+        <div id="hours">Open daily • 10:00 — 23:00</div>
+      </div>
+    </section>
+
+    <div id="menu-sections">
+      <!-- categories injected here -->
+    </div>
+  </main>
+
+  <footer>
+    <div id="footer-text">© Monarch Restaurant — All rights reserved</div>
+  </footer>
+
+  <script>
+    // New structured menu data (populated from your input)
+    const DISH_CATEGORIES = [
+      {category:'MAIN COURSES', enCat:'Main Courses', arCat:'الأطباق الرئيسية', items:[
+        {image:'https://images.unsplash.com/photo-1604908177522-6c2c3e2f0d8b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5d3f1b0f6b9d9f8a7c1f3e6c9a4e6e1b', en:{name:'RIB EYE ROYALE', desc:'Grilled to perfection with truffle butter and herbs', price:'$50'}, ar:{name:'ريب آي رويال', desc:'مشوي بإتقان مع زبدة الكمأة والأعشاب', price:'$50'}},
+        {image:'https://images.unsplash.com/photo-1604908803166-0a6c9b6f8f19?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd1234', en:{name:'Wagyu Beef Tenderloin', desc:'A5-grade Wagyu, seared to perfection, served with black garlic pepper', price:'$60'}, ar:{name:'تندرليون واجيو', desc:'واجيو درجة A5 محمر بإتقان مع فلفل الثوم الأسود', price:'$60'}},
+        {image:'https://images.unsplash.com/photo-1543353071-873f17a7a088?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f7a2b3c4d5e6f7a8b9c0d1e2f3a4b5c', en:{name:'Lobster Thermidor', desc:'Classic lobster in creamy cognac sauce, baked with parmesan crust', price:'$35'}, ar:{name:'لوبستر تيرميدور', desc:'لوبستر كلاسيكي بصلصة الكونياك الكريمية ومغطى ببارميزان مقرمش', price:'$35'}},
+        {image:'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7d4d1d2e3d9f2a7f9b9ea66c1a8b8f95', en:{name:'Maple-Smoked Duck Breast', desc:'Tender duck breast with maple glaze and wild berry reduction', price:'$25'}, ar:{name:'صدر بط مدخن بالميبل', desc:'صدر بط طري بصلصة الميبل وتخفيض التوت البري', price:'$25'}},
+        {image:'https://images.unsplash.com/photo-1555992336-cbf74e8a8f5b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=fff111aaa222', en:{name:'Surf & Turf Royale', desc:'Prime filet mignon paired with butter-poached lobster tail', price:'$45'}, ar:{name:'سيرف آند تيرف رويال', desc:'فيليه مينون مع ذيل لوبستر مطهو بالزبدة', price:'$45'}}
+      ]},
+
+      {category:'STARTERS & SALADS', enCat:'Starters & Salads', arCat:'المقبلات والسلطات', items:[
+        {image:'https://images.unsplash.com/photo-1551183053-bf91a1d81141?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=123abcd', en:{name:'Golden Caesar Salad', desc:'Crisp romaine, shaved parmesan, and 24k gold flakes', price:'$37'}, ar:{name:'سلطة سيزر الذهبية', desc:'خس روماني، بارميزان مبشور، ورقائق ذهب 24K', price:'$37'}},
+        {image:'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=7d4d1d2e', en:{name:'Caviar Blini Bites', desc:'Mini pancakes topped with creme fraiche and royale caviar', price:'$50'}, ar:{name:'بليني بالكافيار', desc:'فطائر صغيرة مع كريم فريش وكافيار ملكي', price:'$50'}},
+        {image:'https://images.unsplash.com/photo-1546525848-3ce03ca516f6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=888999', en:{name:'Burrata Elegance', desc:'Creamy burrata with heirloom tomatoes, olive oil, and balsamic pearls', price:'$30'}, ar:{name:'بوراتا إيليغانس', desc:'جبن بوراتا كريمي مع طماطم هيريتيج وزيت زيتون وخرز بلسميك', price:'$30'}}
+      ]},
+
+      {category:'SPECIALS', enCat:'Specials', arCat:'أطباق خاصة', items:[
+        {image:'https://images.unsplash.com/photo-1604908177522-6c2c3e2f0d8b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5d3f1b0f', en:{name:'Black Truffle Pasta', desc:'Fresh linguine tossed in truffle cream sauce with shaved truffle', price:'$50'}, ar:{name:'باستا الكمأة السوداء', desc:'لنغويني طازج مع صلصة الكمأة الكريمية وشرائح الكمأة', price:'$50'}},
+        {image:'https://images.unsplash.com/photo-1606756799735-5f3d205e1f4f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2b7b2cc3', en:{name:'Lobster Mac & Cheese Deluxe', desc:'Creamy macaroni with Maine lobster and aged cheddar crust', price:'$35'}, ar:{name:'ماك أند تشيز لوبستر ديلوكس', desc:'معكرونة كريمية مع لوبستر ماين وقشرة شيدر معتّق', price:'$35'}},
+        {image:'https://images.unsplash.com/photo-1604908803166-0a6c9b6f8f19?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd', en:{name:'Rosemary Lamb Chops', desc:'Grilled lamb chops with garlic mashed potatoes', price:'$25'}, ar:{name:'ضلوع لحم بروزمارى', desc:'ضلوع لحم مشوية مع بطاطس مهروسة بالثوم', price:'$25'}}
+      ]},
+
+      {category:'DESSERTS', enCat:'Desserts', arCat:'الحلويات', items:[
+        {image:'https://images.unsplash.com/photo-1547592166-7b5f3a3f1d2b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=555aaa', en:{name:'Molten Chocolate Soufflé', desc:'Light soufflé with molten chocolate center and vanilla cream', price:'$15'}, ar:{name:'سوفليه الشوكولاتة المنصهرة', desc:'سوفليه خفيف بحشوة شوكولاتة سائلة وكريمة فانيلا', price:'$15'}},
+        {image:'https://images.unsplash.com/photo-1617191516665-6c0b0f3f9f3d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=666bbb', en:{name:'Crème Brûlée Royale', desc:'Classic custard with caramelized top and orange zest', price:'$25'}, ar:{name:'كريم بروليه رويال', desc:'كاسترد كلاسيكي بطبقة كراميل مقرمشة ولمسة قشر البرتقال', price:'$25'}},
+        {image:'https://images.unsplash.com/photo-1603079939584-0a6f8b2f1f1e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=777ccc', en:{name:'White Chocolate Raspberry Cheesecake', desc:'Cheesecake with raspberry coulis and white chocolate curls', price:'$30'}, ar:{name:'تشيزكيك الشوكولاتة البيضاء والتوت', desc:'تشيزكيك مع صوص التوت وتموجات شوكولاتة بيضاء', price:'$30'}},
+        {image:'https://images.unsplash.com/photo-1601972597406-8f0a8b7b3b1a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=999ddd', en:{name:'Gold Dust Tiramisu', desc:'Coffee-soaked ladyfingers with mascarpone and edible gold', price:'$40'}, ar:{name:'تيراميسو غولد دست', desc:'بسكويت ليدي فينجر منقوع بالقهوة مع ماسكاربوني وذهب صالح للأكل', price:'$40'}}
+      ]},
+
+      {category:'DRINKS', enCat:'Drinks', arCat:'المشروبات', items:[
+        {image:'https://images.unsplash.com/photo-1582719478176-51b4f9b8b8b1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc111', en:{name:'Monarch Mocktail', desc:'Passion fruit, lime, and edible gold', price:'$40'}, ar:{name:'موكتيل المونارك', desc:'باشن فروت، ليمون، وذهب صالح للأكل', price:'$40'}},
+        {image:'https://images.unsplash.com/photo-1512568400610-62da28bc8a13?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=def222', en:{name:'Royal Espresso Martini (Non-Alcoholic)', desc:'Coffee, cream, and dark chocolate aroma', price:'$28'}, ar:{name:'إسبريسو مارتيني ملكي (غير كحولي)', desc:'قهوة وكريمة ونكهة الشوكولاتة الداكنة', price:'$28'}},
+        {image:'https://images.unsplash.com/photo-1542444459-db2b7c8e3f1e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ghi333', en:{name:'Cucumber Mint Cooler', desc:'Fresh mint, cucumber, and lemon zest', price:'$20'}, ar:{name:'مشروب النعناع والخيار', desc:'نعناع طازج وخيار وبرش ليمون', price:'$20'}}
+      ]}
+    ];
+
+    let lang = 'en'; // current language
+
+    const menuSections = document.getElementById('menu-sections');
+    const btnEn = document.getElementById('btn-en');
+    const btnAr = document.getElementById('btn-ar');
+    const siteTitle = document.getElementById('site-title');
+    const siteSub = document.getElementById('site-sub');
+    const introText = document.getElementById('intro-text');
+    const footerText = document.getElementById('footer-text');
+    const hours = document.getElementById('hours');
+    const logoImg = document.getElementById('logo-img');
+
+    // Render functions
+    function renderSections(){
+      menuSections.innerHTML = '';
+      DISH_CATEGORIES.forEach(cat => {
+        const section = document.createElement('section');
+        section.className = 'category';
+        const h = document.createElement('h2');
+        h.textContent = (lang === 'ar') ? cat.arCat : cat.enCat;
+        section.appendChild(h);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid';
+
+        cat.items.forEach(item => {
+          const card = document.createElement('article');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="card-media"><img src="${item.image}" alt="${escapeHtml(lang === 'ar' ? item.ar.name : item.en.name)}"></div>
+            <div class="card-body">
+              <div class="row">
+                <div class="title">${escapeHtml(lang === 'ar' ? item.ar.name : item.en.name)}</div>
+                <div class="price">${escapeHtml(lang === 'ar' ? item.ar.price : item.en.price)}</div>
+              </div>
+              <div class="desc">${escapeHtml(lang === 'ar' ? item.ar.desc : item.en.desc)}</div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        menuSections.appendChild(section);
+      });
+    }
+
+    function setLanguage(to){
+      lang = to;
+      const html = document.documentElement;
+      if(to === 'ar'){
+        html.setAttribute('dir','rtl');
+        html.setAttribute('lang','ar');
+        siteTitle.textContent = 'مونارك رستورانت';
+        siteSub.textContent = 'الطعام الفاخر والشواية';
+        introText.textContent = 'اختبر الطعم الملكي — أطباق مُحضّرة يدوياً، مكونات فاخرة وتقديم مبهر. استخدم أزرار اللغة للتبديل.';
+        footerText.textContent = '© مونارك رستورانت — جميع الحقوق محفوظة';
+        hours.textContent = 'مفتوح يوميًا • 10:00 — 23:00';
+        btnAr.classList.add('active'); btnEn.classList.remove('active');
+        btnAr.setAttribute('aria-selected','true'); btnEn.setAttribute('aria-selected','false');
+      } else {
+        html.setAttribute('dir','ltr');
+        html.setAttribute('lang','en');
+        siteTitle.textContent = 'Monarch Restaurant';
+        siteSub.textContent = 'Fine Dining & Grill';
+        introText.textContent = 'Experience the royal taste — handcrafted dishes, premium ingredients, and exquisite plating. Use the language buttons to switch between English and Arabic.';
+        footerText.textContent = '© Monarch Restaurant — All rights reserved';
+        hours.textContent = 'Open daily • 10:00 — 23:00';
+        btnEn.classList.add('active'); btnAr.classList.remove('active');
+        btnEn.setAttribute('aria-selected','true'); btnAr.setAttribute('aria-selected','false');
+      }
+      renderSections();
+    }
+
+    // simple HTML escape
+    function escapeHtml(s){
+      return String(s).replace(/[&<>\"']/g, function(c){
+        return { '&': '&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":"&#39;" }[c];
+      });
+    }
+
+    // language buttons
+    btnEn.addEventListener('click', ()=> setLanguage('en'));
+    btnAr.addEventListener('click', ()=> setLanguage('ar'));
+
+    // initial render
+    setLanguage('en');
+
+    // ----
+    // How to customize further (instructions embedded in the page):
+    // - To replace images: change the `image` field for each item in DISH_CATEGORIES to your hosted image URL or a relative path.
+    // - To add/remove dishes: edit DISH_CATEGORIES array; each category has {category, enCat, arCat, items:[{image,en:{name,desc,price},ar:{...}}]}
+    // - To change currency or prices: edit the price strings exactly where they appear for each item.
+    // - To export: save this file as index.html and open in a browser. For local images, place them in the same folder and use relative paths like "images/ribeye.jpg".
+    // ----
+  </script>
+</body>
+</html>
